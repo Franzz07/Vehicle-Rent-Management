@@ -85,25 +85,6 @@ Dengan struktur ini, satu kendaraan dapat memiliki banyak transaksi penyewaan.
 - **C++ Standard:** C++17
 - **Version Control:** Git dan GitHub
 
-## Struktur Repository
-
-```text
-Vehicle-Rent-Management/
-│
-├── bin/
-│   └── Debug/
-│
-├── obj/
-│   └── Debug/
-│
-├── VehicleRentManagement.cbp
-├── VehicleRentManagement.cpp
-├── VehicleRentManagement.h
-├── main.cpp
-├── .gitignore
-└── README.md
-```
-
 ### Penjelasan File
 
 | File / Folder | Fungsi |
