@@ -111,7 +111,7 @@ Dengan struktur ini, satu kendaraan dapat memiliki banyak transaksi penyewaan.
 5. Pilih file `VehicleRentManagement.cbp`.
 6. Klik **Build and Run** atau tekan `F9`.
 
-### B. Menggunakan Terminal / WSL
+### B. Menggunakan Terminal
 
 Pastikan compiler G++ sudah terpasang.
 
