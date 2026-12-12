@@ -1,0 +1,8 @@
+# Code::Blocks build files
+bin/
+obj/
+
+# Generated files
+*.exe
+*.o
+*.depend
