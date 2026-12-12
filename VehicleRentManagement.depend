@@ -1,0 +1,12 @@
+# depslib dependency file v1.0
+1797081205 source:d:\kuliah\semester 3\strukdat\tubes\vehiclerentmanagement\vehiclerentmanagement.cpp
+	"VehicleRentManagement.h"
+	<iostream>
+
+1797081193 d:\kuliah\semester 3\strukdat\tubes\vehiclerentmanagement\vehiclerentmanagement.h
+	<string>
+
+1797081239 source:d:\kuliah\semester 3\strukdat\tubes\vehiclerentmanagement\main.cpp
+	"VehicleRentManagement.h"
+	<iostream>
+
