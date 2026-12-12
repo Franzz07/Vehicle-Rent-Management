@@ -93,9 +93,6 @@ Dengan struktur ini, satu kendaraan dapat memiliki banyak transaksi penyewaan.
 | `VehicleRentManagement.cpp` | Implementasi fungsi-fungsi pengelolaan Multi Linked List. |
 | `VehicleRentManagement.h` | Deklarasi struktur data, tipe data, dan prototype fungsi. |
 | `main.cpp` | Program utama yang berisi menu dan interaksi pengguna. |
-| `bin/` | Folder hasil build program. |
-| `obj/` | Folder object file hasil kompilasi. |
-| `.gitignore` | Mengatur file yang tidak perlu dimasukkan ke Git. |
 | `README.md` | Dokumentasi proyek. |
 
 ## Cara Menjalankan Program
