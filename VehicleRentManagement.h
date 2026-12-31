@@ -5,8 +5,6 @@
 using namespace std;
 typedef struct Vehicle *adrVehicle;
 typedef struct Rental *adrRental;
-typedef const struct Vehicle *adrConstVehicle;
-typedef const struct Rental *adrConstRental;
 
 // CHILD
 struct Rental {
@@ -37,24 +35,24 @@ struct ListVehicle {
 
 // Parent List
 void createList(ListVehicle& L);
-adrVehicle createParent(const string& id, const string& merek, const string& model, const string& nomorPolisi, double tarifPerHari);
+adrVehicle createParent(string id, string merek, string model, string nomorPolisi, double tarifPerHari);
 void insertParent(ListVehicle& L, adrVehicle P);
-adrVehicle findParent(ListVehicle& L, const string& id);
-bool deleteParent(ListVehicle& L, const string& id);
+adrVehicle findParent(ListVehicle& L, string id);
+bool deleteParent(ListVehicle& L, string id);
 void printParent(const ListVehicle& L);
 
 // Child List
-adrRental createChild(const string& idSewa, const string& namaPenyewa, const string& tanggalMulai, int durasiHari, double tarifPerHari);
+adrRental createChild(string idSewa, string namaPenyewa, string tanggalMulai, int durasiHari, double tarifPerHari);
 void insertChild(adrVehicle parent, adrRental child);
-adrRental findChild(adrVehicle parent, const string& idSewa);
-bool deleteChild(adrVehicle parent, const string& idSewa);
-void printChild(adrConstVehicle parent);
-bool updateChildStatus(adrVehicle parent, const string& idSewa, const string& statusBaru);
+adrRental findChild(adrVehicle parent, string idSewa);
+bool deleteChild(adrVehicle parent, string idSewa);
+void printChild(adrVehicle parent);
+bool updateChildStatus(adrVehicle parent, string idSewa, string statusBaru);
 
 // Fitur laporan
 void updateVehicleStatus(adrVehicle parent);
 void printAvailableVehicles(const ListVehicle& L);
-int countChild(adrConstVehicle parent);
+int countChild(adrVehicle parent);
 int countAllRentals(const ListVehicle& L);
 double calculateTotalRevenue(const ListVehicle& L);
 void printStatistics(const ListVehicle& L);
