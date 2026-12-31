@@ -9,7 +9,7 @@ void createList(ListVehicle& L) {
     L.first = nullptr;
 }
 
-adrVehicle createParent(const string& id, const string& merek, const string& model, const string& nomorPolisi, double tarifPerHari) {
+adrVehicle createParent(string id, string merek, string model, string nomorPolisi, double tarifPerHari) {
     if (tarifPerHari <= 0) return nullptr;
 
     adrVehicle P = new Vehicle;
@@ -45,7 +45,7 @@ void insertParent(ListVehicle& L, adrVehicle P) {
     cout << "Kendaraan berhasil ditambahkan.\n";
 }
 
-adrVehicle findParent(ListVehicle& L, const string& id) {
+adrVehicle findParent(ListVehicle& L, string id) {
     adrVehicle current = L.first;
     while (current != nullptr) {
         if (current->idKendaraan == id) return current;
@@ -54,7 +54,7 @@ adrVehicle findParent(ListVehicle& L, const string& id) {
     return nullptr;
 }
 
-bool deleteParent(ListVehicle& L, const string& id) {
+bool deleteParent(ListVehicle& L, string id) {
     adrVehicle current = L.first;
     adrVehicle previous = nullptr;
     while (current != nullptr && current->idKendaraan != id) {
@@ -83,7 +83,7 @@ void printParent(const ListVehicle& L) {
     }
 
     cout << "\n================ DAFTAR KENDARAAN ================\n";
-    adrConstVehicle current = L.first;
+    adrVehicle current = L.first;
     while (current != nullptr) {
         cout << "ID             : " << current->idKendaraan << '\n'
              << "Merek/Model    : " << current->merek << " " << current->model << '\n'
@@ -96,7 +96,7 @@ void printParent(const ListVehicle& L) {
     }
 }
 
-adrRental createChild(const string& idSewa, const string& namaPenyewa, const string& tanggalMulai, int durasiHari, double tarifPerHari) {
+adrRental createChild(string idSewa, string namaPenyewa, string tanggalMulai, int durasiHari, double tarifPerHari) {
     if (durasiHari <= 0 || tarifPerHari <= 0) return nullptr;
 
     adrRental C = new Rental;
@@ -110,7 +110,7 @@ adrRental createChild(const string& idSewa, const string& namaPenyewa, const str
     return C;
 }
 
-adrRental findChild(adrVehicle parent, const string& idSewa) {
+adrRental findChild(adrVehicle parent, string idSewa) {
     if (parent == nullptr) return nullptr;
     adrRental current = parent->firstRental;
     while (current != nullptr) {
@@ -163,7 +163,7 @@ void insertChild(adrVehicle parent, adrRental child) {
          << child->biayaSewa << '\n';
 }
 
-bool deleteChild(adrVehicle parent, const string& idSewa) {
+bool deleteChild(adrVehicle parent, string idSewa) {
     if (parent == nullptr) return false;
     adrRental current = parent->firstRental;
     adrRental previous = nullptr;
@@ -180,7 +180,7 @@ bool deleteChild(adrVehicle parent, const string& idSewa) {
     return true;
 }
 
-bool updateChildStatus(adrVehicle parent, const string& idSewa, const string& statusBaru) {
+bool updateChildStatus(adrVehicle parent, string idSewa, string statusBaru) {
     if (parent == nullptr) return false;
     if (statusBaru != "Selesai" && statusBaru != "Dibatalkan") return false;
 
@@ -192,7 +192,7 @@ bool updateChildStatus(adrVehicle parent, const string& idSewa, const string& st
     return true;
 }
 
-void printChild(adrConstVehicle parent) {
+void printChild(adrVehicle parent) {
     if (parent == nullptr) {
         cout << "Kendaraan tidak ditemukan.\n";
         return;
@@ -204,7 +204,7 @@ void printChild(adrConstVehicle parent) {
         return;
     }
 
-    adrConstRental current = parent->firstRental;
+    adrRental current = parent->firstRental;
     while (current != nullptr) {
         cout << "ID Sewa       : " << current->idSewa << '\n'
              << "Penyewa       : " << current->namaPenyewa << '\n'
@@ -219,7 +219,7 @@ void printChild(adrConstVehicle parent) {
 }
 
 void printAvailableVehicles(const ListVehicle& L) {
-    adrConstVehicle current = L.first;
+    adrVehicle current = L.first;
     bool ditemukan = false;
     cout << "\n=========== KENDARAAN TERSEDIA ===========\n";
     while (current != nullptr) {
@@ -235,10 +235,10 @@ void printAvailableVehicles(const ListVehicle& L) {
     if (!ditemukan) cout << "Tidak ada kendaraan yang tersedia.\n";
 }
 
-int countChild(adrConstVehicle parent) {
+int countChild(adrVehicle parent) {
     if (parent == nullptr) return 0;
     int total = 0;
-    adrConstRental current = parent->firstRental;
+    adrRental current = parent->firstRental;
     while (current != nullptr) {
         ++total;
         current = current->next;
@@ -248,7 +248,7 @@ int countChild(adrConstVehicle parent) {
 
 int countAllRentals(const ListVehicle& L) {
     int total = 0;
-    adrConstVehicle vehicle = L.first;
+    adrVehicle vehicle = L.first;
     while (vehicle != nullptr) {
         total += countChild(vehicle);
         vehicle = vehicle->next;
@@ -258,9 +258,9 @@ int countAllRentals(const ListVehicle& L) {
 
 double calculateTotalRevenue(const ListVehicle& L) {
     double total = 0;
-    adrConstVehicle vehicle = L.first;
+    adrVehicle vehicle = L.first;
     while (vehicle != nullptr) {
-        adrConstRental rental = vehicle->firstRental;
+        adrRental rental = vehicle->firstRental;
         while (rental != nullptr) {
             if (rental->status == "Selesai") total += rental->biayaSewa;
             rental = rental->next;
@@ -274,7 +274,7 @@ void printStatistics(const ListVehicle& L) {
     int jumlahKendaraan = 0;
     int tersedia = 0;
     int disewa = 0;
-    adrConstVehicle current = L.first;
+    adrVehicle current = L.first;
     while (current != nullptr) {
         ++jumlahKendaraan;
         if (current->status == "Tersedia") ++tersedia;
@@ -298,7 +298,7 @@ void printAll(const ListVehicle& L) {
     }
 
     cout << "\n=============== SELURUH DATA MLL ===============\n";
-    adrConstVehicle vehicle = L.first;
+    adrVehicle vehicle = L.first;
 
     while (vehicle != nullptr) {
         cout << "\n[PARENT - KENDARAAN]\n"
@@ -315,8 +315,8 @@ void printAll(const ListVehicle& L) {
             cout << "  Belum ada riwayat penyewaan.\n";
         } else {
             // Kumpulkan alamat node Rental tanpa mengubah linked list asli.
-            vector<adrConstRental> daftarRental;
-            adrConstRental rental = vehicle->firstRental;
+            vector<adrRental> daftarRental;
+            adrRental rental = vehicle->firstRental;
 
             while (rental != nullptr) {
                 daftarRental.push_back(rental);
@@ -325,7 +325,7 @@ void printAll(const ListVehicle& L) {
 
             // Urutkan nama penyewa secara alfabetis, tanpa membedakan kapital.
             stable_sort(daftarRental.begin(), daftarRental.end(),
-                [](adrConstRental a, adrConstRental b) {
+                [](adrRental a, adrRental b) {
                     return lexicographical_compare(
                         a->namaPenyewa.begin(), a->namaPenyewa.end(),
                         b->namaPenyewa.begin(), b->namaPenyewa.end(),
@@ -337,7 +337,7 @@ void printAll(const ListVehicle& L) {
             );
 
             // Tampilkan riwayat sesuai urutan nama penyewa.
-            for (adrConstRental rentalUrut : daftarRental) {
+            for (adrRental rentalUrut : daftarRental) {
                 cout << "  -> " << rentalUrut->idSewa
                      << " | " << rentalUrut->namaPenyewa
                      << " | " << rentalUrut->tanggalMulai
